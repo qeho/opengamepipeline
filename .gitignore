@@ -1,0 +1,9 @@
+**/workspace/
+**/.cache/
+**/__pycache__/
+*.pyc
+**/.venv/
+**/config/pipeline.json
+**/*.egg-info/
+**/uv.lock
+.DS_Store
