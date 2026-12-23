@@ -1,0 +1,12 @@
+{
+  "requestId": "demo-anim",
+  "items": [
+    {
+      "id": "hero-idle",
+      "source": {"asset": "hero"},
+      "actions": [
+        {"name": "idle", "prompt": "轻微上下起伏", "loop": true, "frames": 8}
+      ]
+    }
+  ]
+}

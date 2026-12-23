@@ -1,0 +1,81 @@
+{
+  "workspace": "workspace",
+  "tools": {
+    "ffmpeg": "ffmpeg",
+    "ffprobe": "ffprobe"
+  },
+  "acceptance": {
+    "maxSide": 512,
+    "minSide": 160
+  },
+  "cutout": {
+    "mode": "auto",
+    "floodTolerance": 30
+  },
+  "audit": {
+    "heightMin": 48,
+    "fillMin": 0.12,
+    "fillMax": 0.99,
+    "bottomGapMax": 0.16,
+    "semiMax": 0.06
+  },
+  "animation": {
+    "fps": 8,
+    "quality": 90
+  },
+  "generators": {
+    "image": {
+      "type": "mock",
+      "comfy": {
+        "url": "http://127.0.0.1:8188",
+        "workflow": "workflows/image-sdxl.json",
+        "timeout": 600,
+        "negative": "",
+        "params": {
+          "ckpt": "model.safetensors"
+        },
+        "bindings": {},
+        "overrides": {}
+      },
+      "command": {
+        "argv": ["python", "examples/command_image.py", "{prompt}", "{width}", "{height}", "{out}"],
+        "timeout": 600
+      },
+      "python": {
+        "class": "my_provider:MyImage"
+      }
+    },
+    "video": {
+      "type": "mock",
+      "comfy": {
+        "url": "http://127.0.0.1:8188",
+        "workflow": "workflows/video-minimax-h3.json",
+        "timeout": 1800,
+        "outputDir": "",
+        "sizeMultiple": 32,
+        "length": 24,
+        "cutout": true,
+        "promptSuffix": "",
+        "negative": "",
+        "params": {},
+        "bindings": {
+          "first": {"node": "first", "input": "image"},
+          "last": {"node": "last", "input": "image", "drop": true},
+          "prompt": {"node": "video", "input": "prompt"},
+          "width": {"node": "video", "input": "width"},
+          "height": {"node": "video", "input": "height"},
+          "length": {"node": "video", "input": "length"},
+          "seed": {"node": "noise", "input": "noise_seed"}
+        },
+        "overrides": {}
+      },
+      "command": {
+        "argv": ["python", "examples/command_video.py", "{first}", "{last}", "{prompt}", "{frames}", "{out}"],
+        "timeout": 1800
+      },
+      "python": {
+        "class": "my_provider:MyVideo"
+      }
+    }
+  }
+}

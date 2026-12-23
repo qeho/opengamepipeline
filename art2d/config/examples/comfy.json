@@ -1,0 +1,6 @@
+{
+  "generators": {
+    "image": {"type": "comfy"},
+    "video": {"type": "comfy"}
+  }
+}

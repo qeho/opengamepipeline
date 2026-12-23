@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opengamepipeline-art2d"
+version = "0.1.0"
+description = "2D game art asset pipeline"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "qeho", email = "6508292+qeho@users.noreply.github.com" }]
+dependencies = ["Pillow>=10"]
+
+[project.optional-dependencies]
+rembg = ["rembg", "onnxruntime"]
+
+[project.scripts]
+art2d = "art2d.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["art2d*"]

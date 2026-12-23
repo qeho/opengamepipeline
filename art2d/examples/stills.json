@@ -1,0 +1,7 @@
+{
+  "requestId": "demo-stills",
+  "assets": [
+    {"id": "hero", "kind": "character", "width": 256, "height": 320, "prompt": "a small hero"},
+    {"id": "coin", "kind": "icon", "width": 128, "height": 128, "prompt": "a gold coin"}
+  ]
+}
